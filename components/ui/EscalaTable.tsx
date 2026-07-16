@@ -35,18 +35,16 @@ export function EscalaTable({
   isLoading = false 
 }: EscalaTableProps) {
   
-  // 🟢 CORREÇÃO CRÍTICA: Força o formatador a usar a Timezone UTC para exibir o dia literal do banco
   const formatarData = (dataStr: string) => {
     if (!dataStr) return "-";
     return new Date(dataStr).toLocaleDateString("pt-BR", {
       day: "2-digit",
       month: "2-digit",
       year: "numeric",
-      timeZone: "UTC" // 👈 Impede o navegador de subtrair ou somar horas baseando-se no fuso local
+      timeZone: "UTC"
     });
   };
 
-  // Formatador de horas mantendo alinhamento UTC
   const formatarHora = (dataStr: string) => {
     if (!dataStr) return "-";
     return new Date(dataStr).toLocaleTimeString("pt-BR", {
@@ -60,7 +58,7 @@ export function EscalaTable({
     return (
       <div className="w-full flex flex-col gap-2 animate-pulse">
         {[1, 2, 3].map((n) => (
-          <div key={n} className="h-9 bg-zinc-900/50 border border-zinc-900 rounded-lg w-full" />
+          <div key={n} className="h-11 bg-zinc-800/40 border border-zinc-800/80 rounded-lg w-full" />
         ))}
       </div>
     );
@@ -68,66 +66,69 @@ export function EscalaTable({
 
   if (!registros || registros.length === 0) {
     return (
-      <div className="text-center p-6 bg-zinc-900/10 border border-zinc-900/50 rounded-xl">
-        <p className="text-xs text-zinc-500">Nenhum registro de escala encontrado.</p>
+      <div className="text-center p-8 bg-zinc-900/30 border border-zinc-850 rounded-xl">
+        <p className="text-sm text-zinc-500">Nenhum registro de escala encontrado.</p>
       </div>
     );
   }
 
   return (
-    <div className="w-full overflow-x-auto rounded-xl border border-zinc-900 bg-zinc-950">
-      <table className="w-full border-collapse text-left text-xs">
+    // 🟢 ESTILO ATUALIZADO: Fundo cinza suave (bg-zinc-900/40) e borda sutil
+    <div className="w-full overflow-x-auto rounded-xl border border-zinc-800/80 bg-zinc-900/40 font-sans antialiased">
+      {/* 🟢 FONTE ATUALIZADA: Tamanho geral subiu de text-xs para text-sm */}
+      <table className="w-full border-collapse text-left text-sm">
         <thead>
-          <tr className="border-b border-zinc-900 bg-zinc-900/20 text-zinc-500 font-semibold select-none">
-            <th className="px-4 py-2.5 font-bold uppercase tracking-wider text-[10px]">Plantonista</th>
-            <th className="px-4 py-2.5 font-medium">Atendente original</th>
-            <th className="px-4 py-2.5 font-bold text-center uppercase tracking-wider text-[10px]">Data</th>
-            <th className="px-4 py-2.5 font-medium text-center">Horário</th>
-            {isAdmin && <th className="px-4 py-2.5 font-medium text-right pr-6">Ações</th>}
+          {/* 🟢 CABEÇALHO ATUALIZADO: Removido o uppercase rígido e aplicados tamanhos proporcionais */}
+          <tr className="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400 font-semibold select-none">
+            <th className="px-5 py-3 font-semibold text-xs text-zinc-300">Plantonista</th>
+            <th className="px-5 py-3 font-medium text-xs text-zinc-400">Atendente original</th>
+            <th className="px-5 py-3 font-semibold text-center text-xs text-zinc-300">Data</th>
+            <th className="px-5 py-3 font-medium text-center text-xs text-zinc-400">Horário</th>
+            {isAdmin && <th className="px-5 py-3 font-medium text-right pr-6 text-xs text-zinc-400">Ações</th>}
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-900 text-zinc-300">
+        <tbody className="divide-y divide-zinc-800/80 text-zinc-300">
           {registros.map((registro) => (
             <tr 
               key={registro.id} 
-              className="hover:bg-zinc-800/10 transition-colors"
+              className="hover:bg-zinc-800/30 transition-colors"
             >
-              <td className="px-4 py-3 font-bold text-zinc-100 text-sm tracking-wide">
+              <td className="px-5 py-3.5 font-semibold text-zinc-100">
                 {registro.user?.name || "Não atribuído"}
               </td>
               
-              <td className="px-4 py-3 text-zinc-400 font-medium">
+              <td className="px-5 py-3.5 text-zinc-400 font-medium">
                 {registro.plantao?.nome || "Não informado"}
               </td>
               
-              {/* Data formatada rigorosamente sob fuso imutável UTC */}
-              <td className="px-4 py-3 text-center">
-                <span className="bg-zinc-900 border border-zinc-800 text-zinc-100 px-2.5 py-1 rounded-md font-bold font-mono text-[11px] tracking-wide shadow-sm inline-block">
+              <td className="px-5 py-3.5 text-center">
+                {/* 🟢 TAG DE DATA: Ajustado o padding e tamanho da fonte arredondada sem mono/black */}
+                <span className="bg-zinc-800 border border-zinc-700/80 text-zinc-100 px-3 py-1 rounded-lg font-medium text-xs shadow-sm inline-block">
                   {formatarData(registro.data)}
                 </span>
               </td>
               
-              <td className="px-4 py-3 text-center text-zinc-400 font-mono">
+              <td className="px-5 py-3.5 text-center text-zinc-300 font-medium">
                 {`${formatarHora(registro.startTime)} - ${formatarHora(registro.endTime)}`}
               </td>
               
               {isAdmin && (
-                <td className="px-4 py-3 text-right pr-6">
-                  <div className="inline-flex items-center gap-1.5">
+                <td className="px-5 py-3.5 text-right pr-6">
+                  <div className="inline-flex items-center gap-2">
                     <button
                       onClick={() => onEditClick && onEditClick(registro)}
-                      className="p-1 hover:bg-zinc-900 rounded-md text-zinc-500 hover:text-zinc-200 transition-all inline-flex items-center justify-center active:scale-95"
+                      className="p-1.5 hover:bg-zinc-800 rounded-md text-zinc-500 hover:text-zinc-200 transition-all inline-flex items-center justify-center active:scale-95"
                       title="Editar escala"
                     >
-                      <Pencil size={13} />
+                      <Pencil size={14} />
                     </button>
 
                     <button
                       onClick={() => onDeleteClick && onDeleteClick(registro)}
-                      className="p-1 hover:bg-red-950/30 rounded-md text-zinc-500 hover:text-red-400 transition-all inline-flex items-center justify-center active:scale-95"
+                      className="p-1.5 hover:bg-red-950/30 rounded-md text-zinc-500 hover:text-red-400 transition-all inline-flex items-center justify-center active:scale-95"
                       title="Excluir escala"
                     >
-                      <Trash2 size={13} />
+                      <Trash2 size={14} />
                     </button>
                   </div>
                 </td>

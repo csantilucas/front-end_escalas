@@ -38,22 +38,20 @@ export default function DashboardPage() {
   }, []);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 font-sans antialiased text-left">
       
       {/* Cabeçalho de Boas-vindas */}
       <div className="flex flex-col gap-0.5">
-        <h1 className="text-base font-bold text-zinc-100">Visão Geral</h1>
-        <p className="text-xs text-zinc-500">
+        <h1 className="text-sm font-bold text-zinc-100">Visão Geral</h1>
+        <p className="text-[11px] text-zinc-500">
           Bem-vindo de volta, {user?.name}.
         </p>
       </div>
 
-    
       {/* Grid de Cards Compactos */}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Card 1: Informações de Acesso */}
-        <div className="p-4 bg-zinc-900/20 border border-zinc-900 rounded-xl flex flex-col justify-between h-[110px]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {/* Card 1: Informações de Acesso (Fundo cinza suave harmonizado) */}
+        <div className="p-3.5 bg-zinc-900/40 border border-zinc-800/80 rounded-xl flex flex-col justify-between h-[100px]">
           <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
             Seu Acesso
           </span>
@@ -70,15 +68,16 @@ export default function DashboardPage() {
         {/* Card 2: Próximo Analista Ativo da Fila */}
         <NextShiftCard />
       </div>
-
-
+      
+      <p>Plantões</p>
+      <hr />
       {/* Seção da Tabela de Plantões */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2">
         <div className="flex flex-col gap-0.5">
-          <h2 className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
+          <h2 className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
             Próximos Plantões Gerados
           </h2>
-          <p className="text-[11px] text-zinc-600">
+          <p className="text-[10px] text-zinc-600">
             Últimas escalas ativas programadas na fila
           </p>
         </div>
@@ -89,14 +88,15 @@ export default function DashboardPage() {
           isAdmin={false}
         />
       </div>
-
+      <p>Métricas</p>
+      <hr />
       {/* Seção: Métricas de Chamados */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2">
         <div className="flex flex-col gap-0.5">
-          <h2 className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
+          <h2 className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
             Métricas de Chamados (Hoje)
           </h2>
-          <p className="text-[11px] text-zinc-600">
+          <p className="text-[10px] text-zinc-600">
             Produtividade e tempos médios extraídos do microsserviço
           </p>
         </div>
@@ -108,8 +108,7 @@ export default function DashboardPage() {
             Nenhuma atividade registrada no microsserviço até o momento.
           </div>
         ) : (
-          /* 🟢 GRID INTELIGENTE AUTO-FILL: Os cards têm tamanho mínimo de 280px e crescem de forma 100% flexível */
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4 items-stretch">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3.5 items-stretch">
             {report.map((analista: TicketUserData, index: number) => (
               <div key={index} className="h-full">
                 <AnalistaMetricCard dados={analista} />
@@ -118,8 +117,6 @@ export default function DashboardPage() {
           </div>
         )}
       </div>
-
-      
 
     </div>
   );
