@@ -251,7 +251,7 @@ export default function PlantonistasPage() {
         )}
       </div>
 
-      {/* 🟢 SEÇÃO DO CALENDÁRIO: Totalmente fluida (w-full) e sem limite de largura lateral */}
+      {/* SEÇÃO DO CALENDÁRIO: (w-full)  */}
       <div className="border-t border-zinc-800/80 pt-5 mt-2 flex flex-col gap-3">
         <div className="flex flex-col gap-0.5 text-left">
           <h2 className="text-xs font-bold text-zinc-400 uppercase tracking-wider">

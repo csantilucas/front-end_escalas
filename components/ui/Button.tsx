@@ -24,7 +24,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
-          // 🟢 ATUALIZADO: Fonte subiu para text-sm e o padding foi ligeiramente ajustado para px-4 py-2
           "inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-all select-none font-sans antialiased", 
           "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-1 focus-visible:ring-offset-zinc-950",
           "disabled:opacity-40 disabled:pointer-events-none active:scale-[0.98]",

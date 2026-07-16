@@ -33,7 +33,6 @@ export function Sidebar() {
         </button>
       </div>
 
-      {/* 🟢 CAMADA ESCURA DE FUNDO (Apenas no celular quando aberto, para fechar ao clicar fora) */}
       {isOpen && (
         <div 
           className="fixed inset-0 bg-black/60 z-40 md:hidden backdrop-blur-sm"

@@ -34,7 +34,6 @@ export function VincularPlantonistaCard({ usuarios, isSubmitting, onSubmit }: Vi
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 font-sans antialiased select-none text-left">
       <div>
-        {/* 🟢 FONTE ATUALIZADA: Sem uppercase e tamanho ajustado para text-sm */}
         <h2 className="text-sm font-semibold text-zinc-300">Vincular Analista à Fila</h2>
         <p className="text-[11px] text-zinc-500 mt-0.5">Adiciona o usuário no fim da esteira sequencial em loop</p>
       </div>
@@ -45,10 +44,8 @@ export function VincularPlantonistaCard({ usuarios, isSubmitting, onSubmit }: Vi
         </div>
       )}
 
-      {/* 🟢 LAYOUT DE ENTRADA: Alturas de h-[36px], flexível e fluido */}
       <div className="flex flex-col sm:flex-row gap-4 items-end w-full">
         <div className="flex flex-col gap-1 flex-1 w-full text-left">
-          {/* 🟢 LABEL E SELECT ATUALIZADOS: Sem uppercase, fontes normais e altura h-[36px] */}
           <label className="text-[11px] font-medium text-zinc-500">Selecionar Usuário</label>
           <select 
             value={userId} 

@@ -13,7 +13,6 @@ export function AnalistaMetricCard({ dados }: AnalistaMetricCardProps) {
   const tmeMinutos = dados.tme?.minutes ?? 0;
 
   return (
-    // 🟢 ESTILO ATUALIZADO: Fundo cinza suave (bg-zinc-900/40) e borda sutil condizente com a tabela
     <div className="w-full h-full bg-zinc-900/40 border border-zinc-800/80 rounded-xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-zinc-700 transition-all select-none font-sans antialiased text-left">
       
       {/* Container Superior (Info + Grid de Contadores) */}
@@ -43,7 +42,6 @@ export function AnalistaMetricCard({ dados }: AnalistaMetricCardProps) {
               <AlertCircle size={12} className="shrink-0" />
               <span className="text-[11px] font-medium text-zinc-400">Em curso</span>
             </div>
-            {/* 🟢 FONTE ATUALIZADA: Números maiores e mais legíveis */}
             <span className="text-lg font-semibold text-yellow-500 mt-1">
               {dados.qtd_em_atendimento || "0"}
             </span>
@@ -75,7 +73,6 @@ export function AnalistaMetricCard({ dados }: AnalistaMetricCardProps) {
       </div>
 
       {/* Rodapé: Tempos Médios e Produtividade Total */}
-      {/* 🟢 ESTILO ATUALIZADO: Subiu o tamanho da fonte para text-sm e melhorou contraste dos elementos */}
       <div className="bg-zinc-900/40 border border-zinc-800/80 rounded-lg p-3.5 flex flex-col gap-3 text-sm mt-auto">
         
         {/* Total Acumulado */}

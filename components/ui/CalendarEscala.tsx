@@ -113,13 +113,13 @@ export function CalendarEscala({ registros }: CalendarEscalaProps) {
                 "h-10 rounded-lg border flex flex-col justify-between p-1 transition-all relative",
                 temPlantao
                   ? "bg-zinc-800/40 border-zinc-700/80 text-zinc-100"
-                  : "bg-zinc-950/20 border-transparent text-zinc-500"
+                  : "bg-zinc-950/20 border-zinc-800/50 text-zinc-500"
               )}
             >
               {/* Número do Dia */}
               <span className={cn(
                 "text-xs font-semibold",
-                temPlantao ? "text-zinc-200" : "text-zinc-500"
+                temPlantao ? "text-zinc-200" : "text-zinc-200"
               )}>
                 {dia}
               </span>

@@ -2,7 +2,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-// Essa função junta as classes do Tailwind e resolve conflitos automaticamente!
+// Essa função junta as classes do Tailwind e resolve conflitos
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

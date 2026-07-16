@@ -12,7 +12,6 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-1 w-full text-left font-sans antialiased">
         {label && (
-          /* 🟢 LABEL ATUALIZADA: Sem uppercase rígido, peso médio e tamanho sutil de 11px */
           <label 
             htmlFor={id} 
             className="text-[11px] font-medium text-zinc-500"
@@ -24,7 +23,6 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           id={id}
           type={type}
           ref={ref}
-          /* 🟢 INPUT ATUALIZADO: Adicionado h-[36px], fonte text-sm e peso font-medium */
           className={cn(
             "flex w-full h-[36px] rounded-lg border border-zinc-800/80 bg-zinc-900/30 px-3 text-sm text-zinc-200 placeholder:text-zinc-600 font-medium",
             "transition-all duration-150 outline-none",

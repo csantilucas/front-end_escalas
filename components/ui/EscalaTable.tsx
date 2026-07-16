@@ -73,12 +73,9 @@ export function EscalaTable({
   }
 
   return (
-    // 🟢 ESTILO ATUALIZADO: Fundo cinza suave (bg-zinc-900/40) e borda sutil
     <div className="w-full overflow-x-auto rounded-xl border border-zinc-800/80 bg-zinc-900/40 font-sans antialiased">
-      {/* 🟢 FONTE ATUALIZADA: Tamanho geral subiu de text-xs para text-sm */}
       <table className="w-full border-collapse text-left text-sm">
         <thead>
-          {/* 🟢 CABEÇALHO ATUALIZADO: Removido o uppercase rígido e aplicados tamanhos proporcionais */}
           <tr className="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400 font-semibold select-none">
             <th className="px-5 py-3 font-semibold text-xs text-zinc-300">Plantonista</th>
             <th className="px-5 py-3 font-medium text-xs text-zinc-400">Atendente original</th>

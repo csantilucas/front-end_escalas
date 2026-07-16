@@ -119,7 +119,7 @@ export default function UsuariosPage() {
         </Button>
       </div>
 
-      {/* 🟢 Card Compacto para Registrar Novo Usuário */}
+      {/* Card Novo Usuário */}
       {showCreateCard && (
         <div className="p-4 bg-zinc-900/20 border border-zinc-900 rounded-xl animate-in slide-in-from-top-2 duration-200">
           <div className="flex flex-col gap-3">

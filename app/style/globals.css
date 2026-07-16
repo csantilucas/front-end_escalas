@@ -3,12 +3,12 @@
 
 
 /* @theme {
-   Se precisar estender o tema futuramente, as variáveis vêm aqui 
+
 }
  */
 
 
-/* No Tailwind v4, aplicamos estilos globais usando seletores nativos do CSS */
+
 body {
   background-color: var(--color-zinc-950);
   color: var(--color-zinc-300);

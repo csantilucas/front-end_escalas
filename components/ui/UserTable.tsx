@@ -34,12 +34,9 @@ export function UserTable({ usuarios, isLoading }: UserTableProps) {
   }
 
   return (
-    // 🟢 ESTILO ATUALIZADO: Fundo cinza suave (bg-zinc-900/40) e borda sutil
     <div className="w-full overflow-x-auto rounded-xl border border-zinc-800/80 bg-zinc-900/40 font-sans antialiased">
-      {/* 🟢 FONTE ATUALIZADA: Tamanho geral subiu de text-xs para text-sm */}
       <table className="w-full border-collapse text-left text-sm">
         <thead>
-          {/* 🟢 CABEÇALHO ATUALIZADO: Sem uppercase rígido e em harmonia com a EscalaTable */}
           <tr className="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400 font-semibold select-none">
             <th className="px-5 py-3 font-semibold text-xs text-zinc-300">Nome</th>
             <th className="px-5 py-3 font-medium text-xs text-zinc-400">E-mail</th>
@@ -53,7 +50,6 @@ export function UserTable({ usuarios, isLoading }: UserTableProps) {
               <td className="px-5 py-3.5 font-semibold text-zinc-100">{usr.name}</td>
               <td className="px-5 py-3.5 text-zinc-400 font-medium">{usr.email}</td>
               <td className="px-5 py-3.5 text-center">
-                {/* 🟢 BADGE ATUALIZADA: Sem uppercase rígido, fontes arredondadas e bordas suaves */}
                 <span
                   className={`inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold border capitalize ${
                     usr.typeUser === "admin"

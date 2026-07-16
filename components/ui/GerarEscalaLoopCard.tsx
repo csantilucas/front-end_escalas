@@ -36,7 +36,6 @@ export function GerarEscalaLoopCard({ isSubmitting, onSubmit }: GerarCardProps) 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 font-sans antialiased select-none text-left">
       <div>
-        {/* 🟢 FONTE ATUALIZADA: Sem uppercase rígido e tamanho text-sm */}
         <h2 className="text-sm font-semibold text-zinc-300">Geração em Lote Sequencial</h2>
         <p className="text-[11px] text-zinc-500 mt-0.5">Calcula e gera as escalas em loop respeitando as posições da fila</p>
       </div>
@@ -52,7 +51,6 @@ export function GerarEscalaLoopCard({ isSubmitting, onSubmit }: GerarCardProps) 
         <Input label="Data Inicial" type="date" value={dataInicio} onChange={(e) => setDataInicio(e.target.value)} />
         
         <div className="flex flex-col gap-1 text-left w-full">
-          {/* 🟢 LABEL E SELECT ATUALIZADOS: Sem uppercase, fontes normais e altura h-[36px] */}
           <label className="text-[11px] font-medium text-zinc-500">Dia Alvo</label>
           <select 
             value={diaSemana} 
@@ -67,7 +65,6 @@ export function GerarEscalaLoopCard({ isSubmitting, onSubmit }: GerarCardProps) 
         <Input label="Entrada" type="time" value={horarioInicio} onChange={(e) => setHorarioInicio(e.target.value)} />
         <Input label="Saída" type="time" value={horarioFim} onChange={(e) => setHorarioFim(e.target.value)} />
         
-        {/* 🟢 BOTÃO ATUALIZADO: Altura ajustada para bater com os inputs e select (h-[36px]) */}
         <Button 
           type="submit" 
           isLoading={isSubmitting} 

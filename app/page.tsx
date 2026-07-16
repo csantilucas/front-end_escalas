@@ -9,7 +9,7 @@ export default function RootPage() {
   const { isAuthenticated, loading } = useAuth();
   const router = useRouter();
   
-  // Guardamos uma referência para garantir que o redirecionamento ocorra apenas uma única vez
+
   const escolheuDestino = useRef(false);
 
   useEffect(() => {

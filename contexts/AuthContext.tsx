@@ -41,10 +41,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (savedUser && token) {
       try {
-        // 💾 CORREÇÃO: Adicionado decodeURIComponent para evitar erros de caracteres especiais codificados no cookie
+        
         setUser(JSON.parse(decodeURIComponent(savedUser)));
       } catch (error) {
-        // Se falhar ao parsear, limpa os dados corrompidos
         signOut();
       }
     }
