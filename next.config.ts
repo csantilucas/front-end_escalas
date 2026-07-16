@@ -1,7 +1,18 @@
-import type { NextConfig } from "next";
+// next.config.js (ou next.config.mjs)
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: false,
+  
+  images: {
+    domains: [],
+  },
+  
+  typescript: {
+    ignoreBuildErrors: false, 
+  },
 
-const nextConfig: NextConfig = {
-  /* config options here */
+  // 🟢 Adiciona a permissão para o IP de rede e localhost não travarem o WebSocket/HMR
+  allowedDevOrigins: ['192.168.1.27', 'localhost:3000']
 };
 
 export default nextConfig;
