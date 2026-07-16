@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { AuthProvider } from "../contexts/AuthContext";
-import "./style/globals.css"; // Certifique-se de que o caminho aponta para o seu CSS com Tailwind v4
+import "./style/globals.css";
 
 const inter = Inter({ 
   subsets: ["latin"],

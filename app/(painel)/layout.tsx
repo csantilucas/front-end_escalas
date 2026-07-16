@@ -15,7 +15,7 @@ export default function DashboardLayout({
       {/* 🟢 PADDING REDUZIDO: de p-8 (32px) para p-4 (16px) */}
       <main className="flex-1 h-screen overflow-y-auto p-4">
         {/* 🟢 LARGURA AJUSTADA: max-w-5xl (1024px) para dar mais folga lateral aos cards e tabelas */}
-        <div className="max-w-5xl mx-auto w-full">
+        <div className="max-w-6xl mx-auto w-full">
           {children}
         </div>
       </main>

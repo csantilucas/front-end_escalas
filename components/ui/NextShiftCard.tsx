@@ -35,11 +35,13 @@ export function NextShiftCard() {
     carregarProximo();
   }, []);
 
+
   const formatarData = (dataStr: string) => {
     return new Date(dataStr).toLocaleDateString("pt-BR", {
       day: "2-digit",
       month: "2-digit",
       year: "numeric",
+      timeZone: "UTC",
     });
   };
 
@@ -66,7 +68,6 @@ export function NextShiftCard() {
   }
 
   return (
-    // 🟢 ESTILO ATUALIZADO: Fundo cinza suave e altura máxima compatível de 100px
     <div className="p-3.5 bg-zinc-900/40 border border-zinc-800/80 rounded-xl w-full h-[100px] flex flex-col justify-between select-none font-sans antialiased text-left">
       
       {/* Cabeçalho do Card */}
@@ -83,7 +84,6 @@ export function NextShiftCard() {
           <User size={14} />
         </div>
         <div className="flex flex-col min-w-0">
-          {/* 🟢 FONTE ATUALIZADA: Subiu para text-sm */}
           <span className="text-sm font-semibold text-zinc-200 truncate">
             {proximo.user?.name || "Não atribuído"}
           </span>
@@ -94,7 +94,6 @@ export function NextShiftCard() {
       </div>
 
       {/* Rodapé: Informações da Escala */}
-      {/* 🟢 FONTE ATUALIZADA: Sem monoespaço, fontes arredondadas e tamanho text-xs */}
       <div className="flex gap-4 pt-1.5 border-t border-zinc-800/80 text-xs text-zinc-400 font-medium">
         <div className="flex items-center gap-1.5">
           <Calendar size={13} className="text-zinc-500" />

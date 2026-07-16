@@ -34,28 +34,30 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 bg-zinc-950 select-none">
-      <div className="w-full max-w-[340px] flex flex-col gap-5">
+    <main className="min-h-screen flex items-center justify-center p-4 bg-zinc-950 select-none font-sans antialiased">
+      {/* 🟢 CONTAINER PRINCIPAL: Fundo cinza suave (bg-zinc-900/40) e bordas finas */}
+      <div className="w-full max-w-[360px] bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 flex flex-col gap-5 shadow-2xl">
         
         {/* Identidade Minimalista */}
         <div className="text-left">
-          <h1 className="text-lg font-bold text-zinc-100 tracking-tight">
+          {/* Logo um pouco maior e mais limpa */}
+          <h1 className="text-xl font-bold text-zinc-100 tracking-tight">
             Alpha.
           </h1>
-          <p className="text-zinc-500 text-xs">
+          <p className="text-zinc-500 text-xs mt-0.5 font-medium">
             Acesse o painel de escalas
           </p>
         </div>
 
         {/* Notificação de erro compacta */}
         {error && (
-          <div className="p-2.5 bg-red-950/20 border border-red-900/30 text-red-400 text-xs rounded-lg">
+          <div className="p-2.5 bg-red-950/20 border border-red-900/30 text-red-400 text-xs rounded-lg font-medium">
             {error}
           </div>
         )}
 
-        {/* Formulário com espaçamentos compactos */}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        {/* Formulário integrado com os novos tamanhos e comportamentos */}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Input
             id="email"
             label="E-mail"
@@ -78,7 +80,7 @@ export default function LoginPage() {
 
           <Button 
             type="submit" 
-            className="w-full mt-1.5" 
+            className="w-full mt-1.5 h-[36px] text-xs font-semibold" 
             isLoading={isLoading}
           >
             Entrar
@@ -86,8 +88,8 @@ export default function LoginPage() {
         </form>
 
         {/* Rodapé de Ajuda Neutro */}
-        <div className="text-center pt-2">
-          <p className="text-[10px] text-zinc-600 hover:text-zinc-500 transition-colors cursor-pointer">
+        <div className="text-center pt-1 border-t border-zinc-800/60">
+          <p className="text-[11px] font-medium text-zinc-500 hover:text-zinc-400 transition-colors cursor-pointer">
             Esqueceu seus dados? Contate o suporte.
           </p>
         </div>
