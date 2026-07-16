@@ -7,6 +7,7 @@ import { EscalaTable, RegistroEscala } from "@/components/ui/EscalaTable";
 import { NextShiftCard } from "@/components/ui/NextShiftCard";
 import { AnalistaMetricCard } from "@/components/ui/AnalistaMetricCard";
 import { registroService, dashboardService, TicketUserData } from "@/services";
+import { CalendarEscala } from "@/components/ui/CalendarEscala";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -33,13 +34,13 @@ export default function DashboardPage() {
         setLoading(false);
       }
     }
-    
+
     carregarDadosDashboard();
   }, []);
 
   return (
     <div className="flex flex-col gap-4 font-sans antialiased text-left">
-      
+
       {/* Cabeçalho de Boas-vindas */}
       <div className="flex flex-col gap-0.5">
         <h1 className="text-sm font-bold text-zinc-100">Visão Geral</h1>
@@ -68,26 +69,38 @@ export default function DashboardPage() {
         {/* Card 2: Próximo Analista Ativo da Fila */}
         <NextShiftCard />
       </div>
-      
+
       <p>Plantões</p>
       <hr />
       {/* Seção da Tabela de Plantões */}
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-col gap-0.5">
-          <h2 className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
-            Próximos Plantões Gerados
-          </h2>
-          <p className="text-[10px] text-zinc-600">
-            Últimas escalas ativas programadas na fila
-          </p>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        {/* Tabela de Plantões ocupa 2 colunas no desktop */}
+        <div className="lg:col-span-2 flex flex-col gap-2">
+          <div className="flex flex-col gap-0.5">
+            <h2 className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
+              Próximos Plantões Gerados
+            </h2>
+            <p className="text-[10px] text-zinc-600">
+              Últimas escalas ativas programadas na fila
+            </p>
+          </div>
+          <EscalaTable registros={escalas} isLoading={loading} isAdmin={false} />
         </div>
 
-        <EscalaTable 
-          registros={escalas} 
-          isLoading={loading}
-          isAdmin={false}
-        />
+        {/* Calendário de Escalas ocupa 1 coluna lateral */}
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-0.5">
+            <h2 className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
+              Distribuição Mensal
+            </h2>
+            <p className="text-[10px] text-zinc-600">
+              Visualização rápida do mês vigente
+            </p>
+          </div>
+          <CalendarEscala registros={escalas} />
+        </div>
       </div>
+
       <p>Métricas</p>
       <hr />
       {/* Seção: Métricas de Chamados */}
