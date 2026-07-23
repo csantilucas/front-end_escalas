@@ -71,7 +71,7 @@ export default function DashboardPage() {
       </div>
 
       <p>Plantões</p>
-      <hr />
+     
       {/* Seção da Tabela de Plantões */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
         {/* Tabela de Plantões ocupa 2 colunas no desktop */}
@@ -102,7 +102,7 @@ export default function DashboardPage() {
       </div>
 
       <p>Métricas</p>
-      <hr />
+      
       {/* Seção: Métricas de Chamados */}
       <div className="flex flex-col gap-2">
         <div className="flex flex-col gap-0.5">
